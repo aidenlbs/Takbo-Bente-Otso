@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Races &amp; Fees — Takbo, Bente Otso!</title>
+  <meta name="description" content="Race categories, fees, inclusions and course maps for Takbo, Bente Otso! Fun Run 2027.">
+  <meta name="theme-color" content="#4389b6">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="races">
+<main>
+  <div class="wrap">
+    <section class="page-hero glass mt-0">
+      <div>
+        <span class="kicker">races &amp; fees</span>
+        <h1 class="h-xl title-glow rough">Pick your<br>distance</h1>
+        <p class="lead">Six categories, from a 100m toddler wobble to a full 5K. Fees and slot caps will be announced soon. Bookmark this page.</p>
+        <div class="row">
+          <span class="note-pill"><img src="assets/img/hourglass.png" alt="" style="width:16px">Registration deadline: <span data-tba="event.registrationDeadline"></span></span>
+        </div>
+      </div>
+      <div class="page-hero__art" aria-hidden="true">
+        <img class="float" src="assets/img/road-curve.webp" alt="" style="width:78%;right:0;top:0">
+        <img class="float float--delay" src="assets/img/pixel-shoes.png" alt="" style="width:46%;left:0;bottom:0">
+        <img class="sparkle-static" src="assets/img/sparkle.webp" alt="" style="right:10%;top:10%">
+      </div>
+    </section>
+
+    <section>
+      <div class="tabs glass" role="tablist" aria-label="Race information">
+        <button role="tab" id="t-fees" aria-controls="fees" aria-selected="true">Categories &amp; Fees</button>
+        <button role="tab" id="t-incl" aria-controls="inclusions" aria-selected="false" tabindex="-1">Inclusions &amp; Swag</button>
+        <button role="tab" id="t-maps" aria-controls="maps" aria-selected="false" tabindex="-1">Course Maps</button>
+        <button role="tab" id="t-rules" aria-controls="rules" aria-selected="false" tabindex="-1">Rules</button>
+      </div>
+
+      <!-- Fees -->
+      <div class="tabpanel" role="tabpanel" id="fees" aria-labelledby="t-fees">
+        <div class="glass glass--pad">
+          <div class="sec-head">
+            <h2 class="h-md mb-0">Categories &amp; fees</h2>
+            <span class="note-pill">Early bird · Regular · Late pricing</span>
+          </div>
+          <div class="table-scroll">
+            <table class="fees">
+              <thead><tr><th>Category</th><th>Gun time</th><th>Early bird</th><th>Regular</th><th>Late</th><th>Slots</th><th></th></tr></thead>
+              <tbody id="fee-rows"></tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:15px;margin:10px 0 0">All fees in Philippine pesos. Payment via GCash, bank transfer, or cash.</p>
+        </div>
+      </div>
+
+      <!-- Inclusions -->
+      <div class="tabpanel" role="tabpanel" id="inclusions" aria-labelledby="t-incl" hidden>
+        <div class="glass glass--pad">
+          <h2 class="h-md">Inclusions &amp; swag <span class="tba">TENTATIVE</span></h2>
+          <p class="lead">Here's what's planned. Final inclusions and shirt designs will be revealed closer to race day.</p>
+          <div class="incl" id="incl-cards" style="margin:24px 0 30px"></div>
+          <h3 class="kicker">what each race gets</h3>
+          <div class="table-scroll"><table class="matrix" id="incl-matrix"></table></div>
+          <div class="grid grid-2" style="margin-top:30px;align-items:center">
+            <div>
+              <h3 class="kicker">shirt size chart</h3>
+              <div class="table-scroll">
+                <table class="matrix">
+                  <thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead>
+                  <tbody>
+                    <tr><td>XS</td><td><span class="tba">TBA</span></td><td><span class="tba">TBA</span></td></tr>
+                    <tr><td>S</td><td><span class="tba">TBA</span></td><td><span class="tba">TBA</span></td></tr>
+                    <tr><td>M</td><td><span class="tba">TBA</span></td><td><span class="tba">TBA</span></td></tr>
+                    <tr><td>L</td><td><span class="tba">TBA</span></td><td><span class="tba">TBA</span></td></tr>
+                    <tr><td>XL</td><td><span class="tba">TBA</span></td><td><span class="tba">TBA</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="win">
+              <div class="win__bar"><span class="win__title">shirt_reveal.jpg</span><span class="win__x" aria-hidden="true">×</span></div>
+              <div class="win__body center">
+                <img src="assets/img/runner-green.jpg" alt="" style="width:120px;margin:0 auto 10px;filter:saturate(1.2)">
+                <p class="pixel" style="margin:0">DESIGN LOADING...</p>
+                <div class="blocks" style="margin-top:10px"><div class="blocks__fill" style="--p:62%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maps -->
+      <div class="tabpanel" role="tabpanel" id="maps" aria-labelledby="t-maps" hidden>
+        <div class="glass glass--pad">
+          <h2 class="h-md">Course maps</h2>
+          <p class="lead">Route maps will drop once the venue is confirmed. Pick a race to preview.</p>
+          <div class="row" style="margin:10px 0 20px" id="map-btns"></div>
+          <div class="road-frame">
+            <div class="map-ph" id="map-ph">
+              <img class="road" src="assets/img/road-wave.webp" alt="">
+              <div class="pin">
+                <img src="assets/img/checkered-flags.png" alt="" style="width:120px;margin:0 auto 10px">
+                <p class="display" style="font-size:40px;margin:0" id="map-title">5K route</p>
+                <p class="pixel" style="margin:6px 0 0">MAP COMING SOON</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules -->
+      <div class="tabpanel" role="tabpanel" id="rules" aria-labelledby="t-rules" hidden>
+        <div class="glass glass--pad">
+          <h2 class="h-md">Race rules <span class="tba">DRAFT</span></h2>
+          <div class="grid grid-2">
+            <ul class="list-pixel">
+              <li>Wear your bib on the front, visible the whole race.</li>
+              <li>Be at the assembly area 15 minutes before your gun time.</li>
+              <li>Follow marshals and stay within the marked route.</li>
+              <li>No bikes, skates, or pets on the course.</li>
+            </ul>
+            <ul class="list-pixel">
+              <li>Minors need a signed guardian consent form.</li>
+              <li>Toddlers may be accompanied by one guardian on the track.</li>
+              <li>Slots are non-transferable unless the organizers approve.</li>
+              <li>Organizers may change the program for safety or weather.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="cards-title">
+      <div class="sec-head">
+        <div><span class="kicker">at a glance</span><h2 id="cards-title" class="h-lg title-glow">All categories</h2></div>
+      </div>
+      <div class="grid grid-3" id="race-cards"></div>
+    </section>
+
+    <section class="cta-band glass glass--tint-aqua">
+      <img class="runner" src="assets/img/runner-silhouette.png" alt="">
+      <div><span class="kicker">found your race?</span><h2 class="h-lg" style="margin:0">Lock in your slot</h2></div>
+      <a class="btn btn--go btn--lg btn-pulse" href="register.html">Register now <span class="arrow">▸</span></a>
+    </section>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    const { tba, peso, raceCards } = TBOui;
+    const D = TBO;
+    const A = TBOui.assets;
+
+    // Fee table
+    document.getElementById("fee-rows").innerHTML = D.categories.map((c) => {
+      const pct = c.slots && c.slotsLeft != null ? Math.round((1 - c.slotsLeft / c.slots) * 100) : 0;
+      return `<tr>
+        <td data-label="Category"><div class="row" style="gap:12px;flex-wrap:nowrap"><img src="${A}${c.icon}" alt="" style="width:46px;height:46px;object-fit:contain"><div><div class="dist">${c.dist}</div><div class="sub">${c.name}</div></div></div></td>
+        <td data-label="Gun time" class="pixel">${c.time}</td>
+        <td data-label="Early bird">${tba(c.prices.early, peso)}</td>
+        <td data-label="Regular">${tba(c.prices.regular, peso)}</td>
+        <td data-label="Late">${tba(c.prices.late, peso)}</td>
+        <td data-label="Slots"><div class="slots"><div class="blocks"><div class="blocks__fill" style="--p:${pct}%"></div></div><span>${c.slotsLeft != null ? c.slotsLeft + " left" : "Slot cap TBA"}</span></div></td>
+        <td><a class="btn btn--sm btn--go" href="register.html?race=${c.id}">Select ▸</a></td>
+      </tr>`;
+    }).join("");
+
+    // Inclusions
+    const info = D.inclusionInfo;
+    document.getElementById("incl-cards").innerHTML = Object.keys(info).map((k, i) =>
+      `<div class="incl__item glass tilt reveal" data-delay="${i + 1}"><img src="${A}${info[k].icon}" alt=""><h3>${info[k].label}</h3></div>`
+    ).join("");
+    document.getElementById("incl-matrix").innerHTML =
+      `<thead><tr><th>Category</th>${Object.keys(info).map((k) => `<th>${info[k].label}</th>`).join("")}</tr></thead><tbody>` +
+      D.categories.map((c) => `<tr><td><b>${c.dist}</b> ${c.name}</td>${Object.keys(info).map((k) => `<td>${c.inclusions.includes(k) ? '<span class="y">✓</span>' : "–"}</td>`).join("")}</tr>`).join("") +
+      "</tbody>";
+    TBOui.bindTilt(); TBOui.bindReveal();
+
+    // Map switcher
+    const mb = document.getElementById("map-btns");
+    mb.innerHTML = D.categories.map((c, i) => `<button class="btn-retro" type="button" aria-pressed="${i === 0}" data-i="${i}">${c.dist} ${c.id === "toddler" ? "Toddler" : c.id === "kids" ? "Kids" : c.id === "100m" ? "Dash" : ""}</button>`).join("");
+    mb.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      mb.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      const c = D.categories[b.dataset.i];
+      document.getElementById("map-title").textContent = `${c.dist} route`;
+    });
+
+    raceCards(document.getElementById("race-cards"));
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "takbo-bente-otso",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Takbo, Bente Otso! Fun Run 2027 sample static website (Batch 2028, PSHS-MC)",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

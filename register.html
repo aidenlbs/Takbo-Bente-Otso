@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register — Takbo, Bente Otso!</title>
+  <meta name="description" content="Register for Takbo, Bente Otso! Fun Run 2027. Pick your race, fill in your details, and pay via GCash, bank transfer or cash.">
+  <meta name="theme-color" content="#4389b6">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="register">
+<main>
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:18px">
+      <div>
+        <span class="kicker">registration</span>
+        <h1 class="h-lg title-glow rough mb-0">Claim your slot</h1>
+      </div>
+      <span class="note-pill"><img src="assets/img/hourglass.png" alt="" style="width:14px">About 3 minutes</span>
+    </div>
+
+    <div class="demo-note" role="note">
+      <img src="assets/img/info-bubble.png" alt="">
+      <span><b>Demo form:</b> nothing is sent or saved yet. This is a design preview until the real registration form is connected.</span>
+    </div>
+
+    <div class="reg">
+      <!-- ============ WIZARD ============ -->
+      <div class="win wizard">
+        <div class="win__bar">
+          <span class="win__title"><img src="assets/img/logo.png" alt="" style="width:16px"> Takbo Setup Wizard</span>
+          <span class="win__ctrls"><button type="button" aria-label="Minimize" tabindex="-1">_</button><button type="button" aria-label="Close" tabindex="-1">×</button></span>
+        </div>
+        <div class="win__body">
+          <div class="wizard__head" id="wiz-head">
+            <ol class="wizard__steps" id="wiz-steps">
+              <li>1 Race</li><li>2 Runner</li><li>3 Safety</li><li>4 Payment</li><li>5 Review</li>
+            </ol>
+            <div class="blocks" aria-hidden="true"><div class="blocks__fill" id="wiz-bar" style="--p:20%"></div></div>
+            <span class="sr-only" id="wiz-live" aria-live="polite"></span>
+          </div>
+
+          <form id="reg-form" novalidate>
+            <!-- STEP 1: RACE -->
+            <fieldset class="step on" data-step="1" style="border:0;margin:0">
+              <legend class="sr-only">Choose your race</legend>
+              <h2>Choose your race</h2>
+              <p class="muted" style="font-size:16px">Pick one category per runner. Registering a family? Submit one form per person.</p>
+              <div class="pick-grid" id="pick-grid"></div>
+              <p class="field" data-for="race"><span class="err">⚠ Please pick a race to continue.</span></p>
+            </fieldset>
+
+            <!-- STEP 2: RUNNER -->
+            <fieldset class="step" data-step="2" style="border:0;margin:0">
+              <legend class="sr-only">Runner details</legend>
+              <h2>Runner details</h2>
+              <div class="fields">
+                <label class="field"><span>First name <i>*</i></span><input name="firstName" required autocomplete="given-name"><span class="err">⚠ Required</span></label>
+                <label class="field"><span>Last name <i>*</i></span><input name="lastName" required autocomplete="family-name"><span class="err">⚠ Required</span></label>
+                <label class="field"><span>Birthdate <i>*</i></span><input name="birthdate" type="date" required max="2027-03-20"><span class="err">⚠ Enter a valid birthdate</span></label>
+                <fieldset class="field"><legend>Sex <i>*</i></legend>
+                  <div class="seg">
+                    <label><input type="radio" name="sex" value="Male" required><span>Male</span></label>
+                    <label><input type="radio" name="sex" value="Female"><span>Female</span></label>
+                  </div>
+                  <span class="err">⚠ Please choose one</span>
+                </fieldset>
+                <label class="field"><span>Email <i>*</i></span><input name="email" type="email" required autocomplete="email" placeholder="you@email.com"><span class="err">⚠ Enter a valid email</span></label>
+                <label class="field"><span>Mobile number <i>*</i></span><input name="mobile" type="tel" required autocomplete="tel" placeholder="09XX XXX XXXX" pattern="^(09|\+639)\d{2}[\s-]?\d{3}[\s-]?\d{4}$"><span class="err">⚠ Use 09XX XXX XXXX</span></label>
+                <label class="field"><span>City / Municipality <i>*</i></span><input name="city" required autocomplete="address-level2"><span class="err">⚠ Required</span></label>
+                <label class="field"><span>You are a... <i>*</i></span>
+                  <select name="affiliation" required>
+                    <option value="">Select one</option>
+                    <option>PSHS-MC student</option><option>PSHS-MC alumni</option><option>Parent / guardian</option>
+                    <option>Faculty / staff</option><option>Guest / community</option>
+                  </select><span class="err">⚠ Please choose one</span></label>
+                <label class="field"><span>Shirt size <i>*</i></span>
+                  <select name="shirt" required>
+                    <option value="">Select size</option>
+                    <option>Kids S</option><option>Kids M</option><option>Kids L</option>
+                    <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option>
+                  </select><span class="err">⚠ Please choose a size</span></label>
+                <label class="field"><span>Name on bib (optional, max 12)</span><input name="bibName" maxlength="12" placeholder="e.g. BEA" autocomplete="nickname"><span class="err"></span></label>
+              </div>
+            </fieldset>
+
+            <!-- STEP 3: SAFETY -->
+            <fieldset class="step" data-step="3" style="border:0;margin:0">
+              <legend class="sr-only">Emergency and health</legend>
+              <h2>Emergency &amp; health</h2>
+              <div class="fields">
+                <label class="field"><span>Emergency contact name <i>*</i></span><input name="ecName" required><span class="err">⚠ Required</span></label>
+                <label class="field"><span>Relationship <i>*</i></span><input name="ecRelation" required placeholder="e.g. Mother"><span class="err">⚠ Required</span></label>
+                <label class="field"><span>Emergency contact number <i>*</i></span><input name="ecMobile" type="tel" required placeholder="09XX XXX XXXX" pattern="^(09|\+639)\d{2}[\s-]?\d{3}[\s-]?\d{4}$"><span class="err">⚠ Use 09XX XXX XXXX</span></label>
+                <label class="field"><span>Blood type (optional)</span>
+                  <select name="blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Don't know</option></select><span class="err"></span></label>
+                <label class="field full"><span>Medical conditions or allergies (optional)</span><textarea name="medical" placeholder="e.g. asthma, peanut allergy"></textarea><span class="err"></span></label>
+              </div>
+              <div id="guardian" hidden style="margin-top:22px;padding:16px;background:#eef9ff;border:2px dashed var(--steel)">
+                <p class="pixel" style="margin:0 0 12px">RUNNER IS UNDER 18: GUARDIAN DETAILS</p>
+                <div class="fields">
+                  <label class="field"><span>Guardian full name <i>*</i></span><input name="guardianName" data-minor-required><span class="err">⚠ Required for minors</span></label>
+                  <label class="field"><span>Guardian mobile <i>*</i></span><input name="guardianMobile" type="tel" data-minor-required placeholder="09XX XXX XXXX" pattern="^(09|\+639)\d{2}[\s-]?\d{3}[\s-]?\d{4}$"><span class="err">⚠ Use 09XX XXX XXXX</span></label>
+                  <label class="field full check"><input type="checkbox" name="guardianConsent" data-minor-required><span style="font-family:inherit;font-size:16px">I am the parent/guardian and I allow this runner to join.</span></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- STEP 4: PAYMENT -->
+            <fieldset class="step" data-step="4" style="border:0;margin:0">
+              <legend class="sr-only">Payment</legend>
+              <h2>Payment</h2>
+              <p class="muted" style="font-size:16px">Amount due: <b id="amount-due"><span class="tba">TBA</span></b></p>
+              <div class="pay" id="pay">
+                <label class="pay__opt"><input type="radio" name="payment" value="GCash" required>
+                  <span class="pay__card"><img src="assets/img/icons/flip-phone.webp" alt=""><span><b>GCash</b><small>Send via GCash, then enter your reference number.</small></span></span></label>
+                <div class="pay__detail" data-pay="GCash">
+                  <p style="margin:0 0 10px">Send to <b>GCash number <span class="tba">TBA</span></b> · Account name <span class="tba">TBA</span></p>
+                  <label class="field"><span>GCash reference no. <i>*</i></span><input name="gcashRef" inputmode="numeric" placeholder="13-digit reference" data-pay-required="GCash"><span class="err">⚠ Enter your reference number</span></label>
+                </div>
+                <label class="pay__opt"><input type="radio" name="payment" value="Bank Transfer">
+                  <span class="pay__card"><img src="assets/img/icons/globe.webp" alt=""><span><b>Bank transfer</b><small>Online or over-the-counter deposit.</small></span></span></label>
+                <div class="pay__detail" data-pay="Bank Transfer">
+                  <p style="margin:0 0 10px">Bank <span class="tba">TBA</span> · Account no. <span class="tba">TBA</span> · Account name <span class="tba">TBA</span></p>
+                  <label class="field"><span>Transaction reference no. <i>*</i></span><input name="bankRef" placeholder="Reference / confirmation no." data-pay-required="Bank Transfer"><span class="err">⚠ Enter your reference number</span></label>
+                </div>
+                <label class="pay__opt"><input type="radio" name="payment" value="Cash">
+                  <span class="pay__card"><img src="assets/img/icons/cd-silver.webp" alt=""><span><b>Cash</b><small>Pay in person at the registration booth.</small></span></span></label>
+                <div class="pay__detail" data-pay="Cash">
+                  <p style="margin:0">Pay at the registration booth: location &amp; schedule <span class="tba">TBA</span>. Your slot is reserved for <span class="tba">TBA</span> days until you pay.</p>
+                </div>
+              </div>
+              <p class="field" data-for="payment"><span class="err">⚠ Please choose a payment method.</span></p>
+            </fieldset>
+
+            <!-- STEP 5: REVIEW -->
+            <fieldset class="step" data-step="5" style="border:0;margin:0">
+              <legend class="sr-only">Review and submit</legend>
+              <h2>Review &amp; submit</h2>
+              <div class="review" id="review"></div>
+              <div class="stack" style="margin-top:18px">
+                <label class="field check"><input type="checkbox" name="waiver" required><span style="font-family:inherit;font-size:16px">I'm physically fit to join and I accept the event waiver and race rules. <span class="tba">WAIVER TEXT TBA</span></span></label>
+                <label class="field check"><input type="checkbox" name="privacy" required><span style="font-family:inherit;font-size:16px">I agree to let the organizers use my data for this event only, in line with the Data Privacy Act of 2012.</span></label>
+                <p class="field" data-for="agree"><span class="err">⚠ Please tick both boxes to submit.</span></p>
+              </div>
+            </fieldset>
+
+            <div class="step-nav" id="step-nav">
+              <button class="btn-retro" type="button" id="btn-back" disabled>◂ Back</button>
+              <div class="row">
+                <span class="pixel muted" id="step-count" style="font-size:9px">STEP 1 OF 5</span>
+                <button class="btn-retro" type="button" id="btn-next">Next ▸</button>
+                <button class="btn btn--go" type="submit" id="btn-submit" hidden>Submit ▸</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="installing" id="installing" role="status" aria-live="polite">
+            <img src="assets/img/hourglass.png" alt="" style="width:40px;margin:0 auto 10px">
+            <p id="install-msg">Installing Takbo_BenteOtso.exe...</p>
+            <div class="blocks"><div class="blocks__fill" id="install-bar" style="--p:0%"></div></div>
+            <p class="muted" id="install-pct">0%</p>
+          </div>
+
+          <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
+            <img src="assets/img/checkered-flags.png" alt="" style="width:130px;margin:0 auto 10px">
+            <h2 class="h-md">You're in, <span id="ok-name">runner</span>!</h2>
+            <p class="lead" style="margin-inline:auto">See you on <b>March 20, 2027</b> at 3:00 AM. A confirmation would be emailed once payment is verified (demo only).</p>
+            <div class="row" style="justify-content:center;margin-top:16px">
+              <button class="btn-retro" type="button" id="btn-again">+ Register another runner</button>
+              <a class="btn btn--sun" href="race-day.html">See race day plan ▸</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ BIB PREVIEW ============ -->
+      <aside class="reg__side bib-wrap" aria-label="Live race bib preview">
+        <div class="glass glass--pad" style="padding:22px">
+          <span class="kicker">your bib (live preview)</span>
+          <div class="bib" id="bib">
+            <div class="bib__top"><img src="assets/img/logo.png" alt=""><span>TAKBO, BENTE OTSO!<br>MAR 20 · 2027</span></div>
+            <div class="bib__band">
+              <div class="bib__num" id="bib-num">0000</div>
+              <div class="bib__cat" id="bib-cat">PICK A RACE</div>
+            </div>
+            <div class="bib__name" id="bib-name">YOUR NAME</div>
+            <div class="bib__foot">
+              <small>FUN RUN 2027<br>BATCH 2028 · PSHS-MC</small>
+              <div class="qr" id="bib-qr" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="glass glass--tint-aqua" style="padding:20px;border-radius:var(--r-md)">
+          <p class="pixel" style="margin:0 0 8px">NEED HELP?</p>
+          <p style="font-size:16px;margin:0">Check the <a href="faq.html">FAQ</a> or reach Bea Moritcho / Robbie Magsino (details on the <a href="about.html#team-title">About</a> page).</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/register.js"></script>
+</body>
+</html>

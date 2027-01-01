@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &amp; Cause — Takbo, Bente Otso!</title>
+  <meta name="description" content="About Takbo, Bente Otso!, the Fun Run 2027 by Batch 2028 of PSHS-MC, the cause it supports, and who to contact.">
+  <meta name="theme-color" content="#4389b6">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+<main>
+  <div class="wrap">
+    <section class="page-hero glass mt-0">
+      <div>
+        <span class="kicker">about the run</span>
+        <h1 class="h-xl title-glow rough">What's<br>Bente Otso?</h1>
+        <p class="lead"><b>Bente Otso</b> is Filipino for <b>2028</b>: the graduating year of <b>Batch 2028 of PSHS-MC</b>, the batch organizing this run. <b>Takbo</b> means <i>run</i>. Put together, it's our batch's rallying cry, and you're invited.</p>
+      </div>
+      <div class="page-hero__art" aria-hidden="true">
+        <img class="float" src="assets/img/logo.webp" alt="" style="width:88%;right:0;top:-10px">
+      </div>
+    </section>
+
+    <section class="grid grid-2" style="align-items:center">
+      <div class="awin glass reveal">
+        <div class="awin__bar"><span>aero_city.jpg</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/aero-city.jpg" alt="Sunlit glass towers and greenery" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+      </div>
+      <div class="reveal" data-delay="2">
+        <span class="kicker">the idea</span>
+        <h2 class="h-lg">A fun run, not a stress run</h2>
+        <p class="lead">Whether you're chasing a 5K PR, walking the 1K Quest Run with your family, or cheering your toddler through 100 meters, everyone finishes with a medal and a full plate at the salo-salo.</p>
+        <p>We built this run to bring together students, alumni, families, and the community around campus, all for a good cause.</p>
+      </div>
+    </section>
+
+    <section id="cause" class="glass glass--pad glass--tint-mint" aria-labelledby="cause-title">
+      <img class="deco float" src="assets/img/icons/fishbowl.webp" alt="" style="width:110px;right:-20px;top:-40px">
+      <div class="grid grid-2" style="align-items:center;gap:40px">
+        <div>
+          <span class="kicker">the cause <span class="tba">PLACEHOLDER</span></span>
+          <h2 id="cause-title" class="h-lg" data-tba="cause.name"></h2>
+          <p class="lead" data-tba="cause.blurb"></p>
+          <p>Our goal is <b><span data-tba="cause.goalKits"></span> kits</b>, one for every year until Batch 2028 graduates. (That's the story until the real cause is set. Replace it in <code>assets/js/data.js</code>.)</p>
+        </div>
+        <div class="win">
+          <div class="win__bar"><span class="win__title">kit_tracker.exe</span><span class="win__x" aria-hidden="true">×</span></div>
+          <div class="win__body">
+            <p class="pixel" style="margin:0 0 10px">KITS PACKED: <span id="kits-now">0</span> / <span id="kits-goal">28</span></p>
+            <div class="blocks"><div class="blocks__fill" id="kits-bar" style="--p:0%"></div></div>
+            <div class="row" style="margin-top:16px;justify-content:space-between">
+              <span class="muted" style="font-size:15px">Demo counter until registrations go live</span>
+              <button class="btn-retro" type="button" id="kits-add">+ Pack a kit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="team-title">
+      <span class="kicker">organizers</span>
+      <h2 id="team-title" class="h-lg title-glow">Say hi to the team</h2>
+      <div class="grid grid-2" id="people"></div>
+    </section>
+
+    <section aria-labelledby="sp-title" class="glass glass--pad">
+      <div class="sec-head">
+        <div><span class="kicker">partners</span><h2 id="sp-title" class="h-md mb-0">Sponsors &amp; partners</h2></div>
+        <a class="btn btn--sun btn--sm" href="#team-title">Become a sponsor ▸</a>
+      </div>
+      <div class="sponsors">
+        <div class="sponsor-slot">YOUR LOGO<br>HERE</div>
+        <div class="sponsor-slot">YOUR LOGO<br>HERE</div>
+        <div class="sponsor-slot">YOUR LOGO<br>HERE</div>
+        <div class="sponsor-slot">YOUR LOGO<br>HERE</div>
+        <div class="sponsor-slot">YOUR LOGO<br>HERE</div>
+      </div>
+    </section>
+
+    <section class="cta-band glass glass--tint-sun">
+      <img class="runner" src="assets/img/runner-silhouette.png" alt="">
+      <div><span class="kicker">join batch 2028</span><h2 class="h-lg" style="margin:0">Run with us</h2></div>
+      <a class="btn btn--go btn--lg btn-pulse" href="register.html">Register now <span class="arrow">▸</span></a>
+    </section>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    const D = TBO, A = TBOui.assets;
+    const avatars = ["icons/goldfish-1.webp", "icons/clover.webp"];
+    document.getElementById("people").innerHTML = D.contacts.map((c, i) => `
+      <div class="person glass tilt reveal" data-delay="${i + 1}">
+        <div class="person__av"><img src="${A}img/${avatars[i % avatars.length]}" alt=""></div>
+        <div>
+          <h3>${c.name}</h3>
+          <p class="pixel" style="margin:0 0 6px">${c.role}</p>
+          <p>${c.email ? `<a href="mailto:${c.email}">${c.email}</a>` : ""}${c.phone ? ` · ${c.phone}` : ""}${!c.email && !c.phone ? 'Contact details <span class="tba">SOON</span>' : ""}</p>
+        </div>
+      </div>`).join("");
+    TBOui.bindTilt(); TBOui.bindReveal();
+
+    // Demo kit tracker
+    const goal = D.cause.goalKits || 28;
+    let n = 0;
+    document.getElementById("kits-goal").textContent = goal;
+    document.getElementById("kits-add").addEventListener("click", (e) => {
+      n = Math.min(goal, n + 1);
+      document.getElementById("kits-now").textContent = n;
+      document.getElementById("kits-bar").style.setProperty("--p", (n / goal) * 100 + "%");
+      if (n === goal) TBOui.toast("icons/clover.webp", "<b>Goal reached!</b> Now let's make it real.", "register.html", "Register ▸");
+    });
+  })();
+</script>
+</body>
+</html>
